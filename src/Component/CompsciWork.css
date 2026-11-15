@@ -1,143 +1,239 @@
-/* @tailwind */
 .starter {
-
-   width: 100%;
-   height: 100vh;
-   display: flex;
-   justify-content: center;
-   align-items: center;
-
-   /* position: relative;
-   top: 40px; */
-
-   /* background-color: rgba(36, 30, 30, 0.6); */
+  box-sizing: border-box;
+  width: min(100%, 1440px);
+  min-height: 100svh;
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 3rem);
+  display: grid;
+  grid-template-areas:
+    "display info"
+    "program program";
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.9fr);
+  grid-template-rows: minmax(360px, 1.15fr) minmax(260px, 0.75fr);
+  gap: clamp(1rem, 2vw, 2rem);
 }
 
-.terminal{
-   width: 75vw;
-   height: 80vh;
-   display: flex;
-   flex-direction: column;
-   /* box-sizing: border-box; */
-   background-color: rgb(34, 38, 42);
-
-   border-width: 2px;
-   border-radius: 8px;
-
-   /* background-image: url(../assets/noise.jpg);
-   object-fit: cover; */
-
-   margin: 0;
-   padding: 0;
+.terminal_group_display,
+.terminal_group_info,
+.terminal_group_program {
+  min-width: 0;
+  min-height: 0;
 }
 
-.hotbar{
-   font-size:medium;
-   background-color: rgb(74, 49, 89);
-   display: flex;
-   justify-content: space-between;
-   /* width:auto;*/
-   /* height: 100%; */
-   padding-left: 30px;
-   padding-right: 20px;
-   padding-top: 10px;
-   padding-bottom: 10px;
-   /* max-width: 100%;
-   max-height: 100%; */
-
-   /* border-width: 2px; */
-   border-radius: 8px;
+.terminal_group_display {
+  grid-area: display;
 }
 
-.information{
-   flex: 1;
-   min-height: 0;
-   height:100%;
-   display: flex;
-
-   /* border-width: 2px; */
-   /* border-color: rgb(214, 35, 35); */
+.terminal_group_info {
+  grid-area: info;
 }
 
-.info{
-   display: flex;
-   flex-direction: column;
-
-   width: 30%;
-   /* max-width: 100%; */
-   height:100%;
-   min-height: 0;
-
-   /* border-width: 2px;
-   border-color: rgb(66, 161, 118); */
-
-   justify-content: center;
-   align-items: center;
-   overflow: hidden;
+.terminal_group_program {
+  grid-area: program;
 }
 
-.text{
-   /* height: 90000px; */
-   width: auto;
-   padding-top: 50px;
-   padding-left: 40px;
-   padding-right: 40px;
-   height: 100%;
-
-   margin: 20px 20px 0;
-   border-width: 2px;
-   border-bottom-style: none;
-
-   border-color: rgb(66, 161, 118);
+.terminal,
+.terminal-info,
+.terminal-display {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  background-color: rgb(34, 38, 42);
+  border: 2px solid rgb(74, 49, 89);
+  border-radius: 8px;
 }
 
-.title{
-   font-size: xxx-large;
-   padding-bottom: 16px;
-   line-height: 36px;
-}
-.date{
-   font-size: xx-large;
-   padding-bottom: 35px;
-   padding-left: 20px;
-}
-
-.text p{
-   font-family: "Lato", sans-serif;
-   font-weight: 400;
-   font-style: normal;
+.hotbar {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 8px clamp(12px, 2vw, 24px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 1rem;
+  background-color: rgb(74, 49, 89);
 }
 
-.orbit{
-   margin-top: auto;
-   width:60%;
-
-   /* padding: 20px 20px 0;
-   border-width: 2px;
-   border-bottom-style: none; */
+.hotbar > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
-
-.display-work{
-   display: flex;
-   width: 70%;
-   min-width: 0;
-   min-height: 0;
-   justify-content: center;
-   align-items: center;
-   overflow: hidden;
-
-   /* background-image: url(../assets/noise.jpg);
-   object-fit: cover; */
+.display-work {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(8px, 1.5vw, 20px);
 }
 
-.display-work .work{
-   display: block;
-   width: 100%;
-   height: 100%;
-   object-fit: contain;
-   padding: 20px;
+.work-carousel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
 
-   /* border-width: 2px;
-   border-color: black; */
+.work-carousel .carousel__slider-wrapper {
+  flex: 1;
+  min-height: 0;
+}
+
+.work-carousel .carousel__slider,
+.work-carousel .carousel__inner-slide {
+  height: 100%;
+}
+
+.work-carousel .carousel__inner-slide {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+}
+
+.work-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.split {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+}
+
+.split button {
+  min-width: 72px;
+  padding: 6px 12px;
+  color: inherit;
+  border: 1px solid rgb(145, 118, 157);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.split button:hover:not(:disabled) {
+  background: rgb(74, 49, 89);
+}
+
+.split button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.information {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.text {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: clamp(16px, 2vw, 32px);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  border: 0;
+}
+
+.title {
+  margin: 0 0 12px;
+  padding: 0;
+  font-size: clamp(1.6rem, 2.5vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.date {
+  margin: 0 0 24px;
+  padding: 0;
+  font-size: clamp(1.1rem, 1.8vw, 1.6rem);
+  line-height: 1.25;
+}
+
+.text p {
+  margin-block: 0 12px;
+  font-family: "Lato", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.text a {
+  color: #93c5fd;
+}
+
+.terminal_group_program .terminal {
+  min-height: 260px;
+}
+
+.orbit_div {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  /* place-items: center; */
+  padding: 4px 16px 12px;
+  overflow: hidden;
+}
+
+.orbit {
+  width: min(100%, 440px);
+  aspect-ratio: 1;
+}
+
+.texts{
+}
+
+@media (max-width: 900px) {
+  .starter {
+    grid-template-areas:
+      "display"
+      "info"
+      "program";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(360px, 58svh) minmax(320px, auto) minmax(280px, auto);
+  }
+}
+
+@media (max-width: 520px) {
+  .starter {
+    padding: 12px;
+    gap: 14px;
+    grid-template-rows: minmax(320px, 52svh) minmax(340px, auto) minmax(270px, auto);
+  }
+
+  .hotbar {
+    min-height: 38px;
+  }
+
+  .display-work {
+    padding: 8px;
+  }
+
+  .terminal_group_program .terminal {
+    min-height: 270px;
+  }
 }

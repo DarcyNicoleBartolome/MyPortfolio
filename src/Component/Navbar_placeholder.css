@@ -1,6 +1,6 @@
 .navbar{
    width: 100%;
-   padding: 20px 6%;
+   padding: 35px 6%;
    display: flex;
    justify-content: space-between;
    position: fixed;
@@ -8,6 +8,13 @@
    color: #e5e5e5;
    background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 10%, transparent);
    z-index: 1;
+
+   font-family: "Afacad Flux", sans-serif;
+   font-optical-sizing: auto;
+   font-weight: 500;
+   font-style: normal;
+   font-variation-settings: "slnt" 0;
+   font-size: 25px;
 }
 
 .navbar-left{
@@ -44,6 +51,12 @@
 .navbar-right .profile{
    border-radius: 4px;
    width: 35px;
+}
+
+.navbar-right ul{
+   display: flex;
+   list-style: none;
+   gap: 20px;
 }
 
 .navbar-profile{

@@ -11,6 +11,12 @@
    height: auto;
    margin-left: 50px;
    margin-right: 50px;
+   display: flex;
+
+   justify-content:center;
+   align-items: center;
+
+   /* background-color: #f0d9e4; */
 }
 
 .header-title{
@@ -29,22 +35,30 @@
 .personal {
    font-family: "Silver Garden";
    font-feature-settings: "aalt" 0, "kern" 1, "liga" 1; /* stylistic alternates*/
-   font-size: 70px;
-   line-height: 120px;
+   font-size: 120px;
+   line-height: 150px;
+}
+
+.specialP{
+   font-size: 230px;
+   letter-spacing: 0.001em;
+
+   position: relative;
+   left: 40px;
 }
 
 .normal {
    font-family: "Silver Garden";
    font-feature-settings: "aalt" 0, "kern" 1, "liga" 1; /* stylistic alternates*/
-   font-size: 100px;
-   line-height: 120px;
+   font-size: 150px;
+   line-height: 150px;
 }
 
 .portfolio {
   font-family: "Silver Garden";
   font-feature-settings: "aalt" 1, "kern" 1, "liga" 1; /* stylistic alternates*/
-  font-size: 100px;
-  line-height: 120px;
+  font-size: 150px;
+  line-height: 150px;
 }
 
 .title{
@@ -53,8 +67,10 @@
    font-weight: 500;
    font-style: normal;
    font-variation-settings: "slnt" 0;
-}
 
+   font-size: 80px;
+   
+}
 
 .captions{
    padding-top: 80px;
@@ -62,11 +78,35 @@
    margin-right: 50px;
 }
 
+.about{
+   padding-top: 80px;
+   margin-left: 300px;
+   margin-right: 300px;
+}
+
+.about_pic{
+   align-content: center;
+}
+
 .body{
    font-family: "Lato", sans-serif;
    font-weight: 400;
    font-style: normal;
 }
+
+.skills-card{
+   margin: 400px 0;
+   width:auto;
+   height: auto;
+   display: flex;
+   justify-content: center;
+   align-content: center;
+   gap: 20px;
+}
+
+
+
+
 
 
 .scroll-video-section {
@@ -81,6 +121,7 @@
   height: 100%;
   object-fit: contain;
 }
+
 
 
 

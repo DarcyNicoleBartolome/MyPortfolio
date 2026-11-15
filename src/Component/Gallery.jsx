@@ -2,6 +2,8 @@ import {useState, React} from 'react';
 import './Gallery.css'
 import CloseIcon from '@mui/icons-material/Close';
 
+import Showcase from './Showcase'
+
 
 function Gallery({artImages}) {
 
@@ -29,11 +31,12 @@ function Gallery({artImages}) {
    return(
       <>
          <div className={model ? "model open" : "model"}>
-            <div className="description flex flex-col">
-               <h1> Project-1 </h1>
-               <h> Developed a website focused on button components that represent the team dynamics </h>
-               <h> My Contribution: Hand-drew fire and wind animations and illustrated the campfire background </h>
-               <h> Live Demo: https://justice-olson.github.io/CPSC-581---Project-1/ </h>
+            <div className="description-art">
+               <h1 className='title-art'> Project-1 </h1>
+               <h1 className='date-art'> September </h1>
+               <h className='body-art'> Developed a website focused on button components that represent the team dynamics </h>
+               <h className='body-art'> My Contribution: Hand-drew fire and wind animations and illustrated the campfire background </h>
+               <h className='body-art'> Live Demo: https://justice-olson.github.io/CPSC-581---Project-1/ </h>
             </div>
             <img src={tempimgSrc}/>
             <CloseIcon onClick={() => setModel(false)}/>
