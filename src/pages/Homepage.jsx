@@ -9,7 +9,6 @@ import { useGSAP } from "@gsap/react";
 import HoloCard from '../Component/HoloCard';
 // import card from './pikachu.webp';
 
-import Selection from './Selection'
 
 
 // Use this for safari alpha videos --> https://alphavids.io
@@ -17,6 +16,7 @@ import placeholder_animate_safari from '../assets/placeholder_art/wind_transpare
 import placeholder_animate_firefox from '../assets/placeholder_art/wind_transparent_mockup.webm'
 
 import placeholder_profile from '../assets/apps/figma.png'
+import placeholder_card from '../assets/cards/card_placeholder.jpg'
 
 import { SlSocialLinkedin, SlSocialInstagram, SlSocialYoutube } from "react-icons/sl";
 import { SiGithub } from "react-icons/si";
@@ -153,7 +153,7 @@ function Homepage() {
 
             {/* https://reactbits.dev/components/holo-card?intensity=0.1&preset=rainbow */}
             <HoloCard 
-               image={placeholder_profile} alt="Pikachu"
+               image={placeholder_card} alt="Pikachu"
                card="pikachu"
                preset="gold"
                foilColor="#e2e6ec"
@@ -170,7 +170,7 @@ function Homepage() {
                shadow
             />
             <HoloCard 
-               image={placeholder_profile} alt="Pikachu"
+               image={placeholder_card} alt="Pikachu"
                card="pikachu"
                preset="gold"
                foilColor="#e2e6ec"
@@ -187,7 +187,7 @@ function Homepage() {
                shadow
             />
             <HoloCard 
-               image={placeholder_profile} alt="Pikachu"
+               image={placeholder_card} alt="Pikachu"
                card="pikachu"
                preset="gold"
                foilColor="#e2e6ec"

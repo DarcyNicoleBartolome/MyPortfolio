@@ -2,7 +2,6 @@ import {useState, React} from 'react';
 import './Gallery.css'
 import CloseIcon from '@mui/icons-material/Close';
 
-import Showcase from './Showcase'
 
 
 function Gallery({artImages}) {
