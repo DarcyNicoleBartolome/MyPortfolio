@@ -95,12 +95,16 @@
 }
 
 .skills-card{
-   margin: 400px 0;
+   /* margin: 400px 0; */
    width:auto;
    height: auto;
    display: flex;
    justify-content: center;
    align-content: center;
+
+   /* position: relative;
+   bottom:500px; */
+
    gap: 20px;
 }
 
@@ -120,6 +124,7 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+  bottom:90px;
 }
 
 

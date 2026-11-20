@@ -9,7 +9,7 @@ import { useGSAP } from "@gsap/react";
 import HoloCard from '../Component/HoloCard';
 // import card from './pikachu.webp';
 
-
+import Selection from './Selection'
 
 // Use this for safari alpha videos --> https://alphavids.io
 import placeholder_animate_safari from '../assets/placeholder_art/wind_transparent_mockup.mp4'
@@ -17,6 +17,9 @@ import placeholder_animate_firefox from '../assets/placeholder_art/wind_transpar
 
 import placeholder_profile from '../assets/apps/figma.png'
 import placeholder_card from '../assets/cards/card_placeholder.jpg'
+import art_card from '../assets/cards/art_card.jpg'
+
+import hands_mp4 from '../assets/placeholder_art/hands.mp4'
 
 import { SlSocialLinkedin, SlSocialInstagram, SlSocialYoutube } from "react-icons/sl";
 import { SiGithub } from "react-icons/si";
@@ -78,7 +81,8 @@ function Homepage() {
             scrollTrigger: {
                trigger: section,
                start: "top top",
-               end: "+=2500",
+               // end: "+=2500",
+               end: "+=148",
                pin: true,
                scrub: 0.5,
                invalidateOnRefresh: true,
@@ -147,62 +151,78 @@ function Homepage() {
          </div>
 
          {/* Hand animation happens here */}
-         <div className="skills-card">
-            {/* Acrylic Painting,  Digital Illustration, Scuplting, Printing*/}
-            {/* Computer Graphics, UI/UX, Front-End, Back-End, Robotics */}
+         <div className="skills">
+            {/* Testing Scroll Animation */}
+            <section ref={sectionRef} className="scroll-video-section">
+               <video
+               ref={videoRef}
+               className="scroll-video"
+               src={hands_mp4}
+               muted
+               playsInline
+               preload="auto"
+               />
+            </section>
 
-            {/* https://reactbits.dev/components/holo-card?intensity=0.1&preset=rainbow */}
-            <HoloCard 
-               image={placeholder_card} alt="Pikachu"
-               card="pikachu"
-               preset="gold"
-               foilColor="#e2e6ec"
-               intensity={0.1}
-               scale={1}
-               edgeSparkle={0.8}
-               frame={4}
-               glare={0.5}
-               tiltMax={14}
-               hoverScale={1.04}
-               radius={14}
-               width={320}
-               idle
-               shadow
-            />
-            <HoloCard 
-               image={placeholder_card} alt="Pikachu"
-               card="pikachu"
-               preset="gold"
-               foilColor="#e2e6ec"
-               intensity={0.1}
-               scale={1}
-               edgeSparkle={0.8}
-               frame={4}
-               glare={0.5}
-               tiltMax={14}
-               hoverScale={1.04}
-               radius={14}
-               width={320}
-               idle
-               shadow
-            />
-            <HoloCard 
-               image={placeholder_card} alt="Pikachu"
-               card="pikachu"
-               preset="gold"
-               foilColor="#e2e6ec"
-               intensity={0.1}
-               scale={1}
-               edgeSparkle={0.8}
-               frame={4}
-               glare={0.5}
-               tiltMax={14}
-               hoverScale={1.04}
-               radius={14}
-               width={320}
-               idle
-               shadow
-            />
+            <div className="skills-card-container relative bottom-90">
+               <div className="skills-card">
+                  {/* Acrylic Painting,  Digital Illustration, Scuplting, Printing*/}
+                  {/* Computer Graphics, UI/UX, Front-End, Back-End, Robotics */}
+
+                  {/* https://reactbits.dev/components/holo-card?intensity=0.1&preset=rainbow */}
+                  <HoloCard 
+                     image={art_card} alt="Pikachu"
+                     card="pikachu"
+                     preset="gold"
+                     foilColor="#e2e6ec"
+                     intensity={0.1}
+                     scale={1}
+                     edgeSparkle={0.1}
+                     frame={4}
+                     glare={0.2}
+                     tiltMax={14}
+                     hoverScale={1.04}
+                     radius={14}
+                     width={320}
+                     idle
+                     shadow
+                  />
+                  <HoloCard 
+                     image={placeholder_card} alt="Pikachu"
+                     card="pikachu"
+                     preset="gold"
+                     foilColor="#e2e6ec"
+                     intensity={0.1}
+                     scale={1}
+                     edgeSparkle={0.8}
+                     frame={4}
+                     glare={0.5}
+                     tiltMax={14}
+                     hoverScale={1.04}
+                     radius={14}
+                     width={320}
+                     idle
+                     shadow
+                  />
+                  <HoloCard 
+                     image={placeholder_card} alt="Pikachu"
+                     card="pikachu"
+                     preset="gold"
+                     foilColor="#e2e6ec"
+                     intensity={0.1}
+                     scale={1}
+                     edgeSparkle={0.8}
+                     frame={4}
+                     glare={0.5}
+                     tiltMax={14}
+                     hoverScale={1.04}
+                     radius={14}
+                     width={320}
+                     idle
+                     shadow
+                  />
+               </div>
+            </div>
          </div>
 
          {/* See my works */}
@@ -236,18 +256,6 @@ function Homepage() {
                </button>
             </div>
          </div>
-
-         {/* Testing Scroll Animation */}
-         <section ref={sectionRef} className="scroll-video-section">
-            <video
-            ref={videoRef}
-            className="scroll-video"
-            src={placeholder_animate_safari}
-            muted
-            playsInline
-            preload="auto"
-            />
-         </section>
 
          
       </>
