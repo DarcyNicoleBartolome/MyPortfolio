@@ -46,45 +46,40 @@ function ArtSection() {
           'Anchored.jpg': {
             title: 'Anchored',
             date: '2024',
-            description: 'Add your description here.',
+            description: 'Project from Intro Printmaking Course.',
           },
           'Billie_Eilish.jpg': {
             title: 'Unknown',
             date: '2020',
-            description: 'Add your description here.',
+            description: 'Hobby to draw Billie Eilish, explored pencil texture, contrast and shading.',
           },
           'Cornered_Comfort.jpg': {
             title: 'Cornered Comfort',
             date: '2024',
-            description: 'Add your description here.',
+            description: 'Project from Intro Printmaking Course.',
           },
           'Digital_Chase.jpg': {
             title: 'Digital Chase',
             date: '2024',
-            description: 'Add your description here.',
+            description: 'Acrylic Painting Project for Intro in Art 2D.',
           },
           'GlassPaned_heart.jpg': {
             title: 'Glass Paned heart',
             date: '2024',
-            description: 'Add your description here.',
+            description: 'Project from Intro Printmaking Course.',
           },
           'Go_Celebrate.jpg': {
             title: 'Go celebrate',
             date: '2024',
-            description: 'Add your description here.',
+            description: 'Project from Intro Printmaking Course.',
           },
           'Go_Celebrate_Color.jpg': {
             title: 'Go celebrate (Colored)',
             date: '2024',
-            description: 'Add your description here.',
+            description: 'Project from Intro Printmaking Course.',
           },
           'lighthouse.jpg': {
             title: 'Lighthouse',
-            date: '2024',
-            description: 'Painted in Acrylic, a birthday gift for my mother as she wishes to visit a lighthouse one day.',
-          },
-          'Melinia.jpg': {
-            title: 'Crimson',
             date: '2024',
             description: 'Painted in Acrylic, a birthday gift for my mother as she wishes to visit a lighthouse one day.',
           },
@@ -96,17 +91,17 @@ function ArtSection() {
           'Mini_Watercolor.jpg': {
             title: 'Crimson',
             date: '2024',
-            description: 'Painted in Acrylic and Paper Mache to add depth on the wing. This is a fictional character from a hit game Elden Ring',
+            description: 'Explored watercoloring in small canvases',
           },
           'Three_Mediums.jpg': {
             title: 'Crimson',
             date: '2024',
-            description: 'Painted in Acrylic and Paper Mache to add depth on the wing. This is a fictional character from a hit game Elden Ring',
+            description: 'Draw in colored pencil, graphite and ink',
           },
           'Whence_You_Came.jpg': {
             title: 'Crimson',
             date: '2024',
-            description: 'Painted in Acrylic and Paper Mache to add depth on the wing. This is a fictional character from a hit game Elden Ring',
+            description: 'Project from Intro Printmaking Course',
           },
 
 
