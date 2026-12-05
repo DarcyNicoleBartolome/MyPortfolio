@@ -1,115 +1,25 @@
-import { useState, useRef, useEffect, React } from 'react'
 import './Homepage.css'
-import { Link, useNavigate } from "react-router-dom";
 import { TypeAnimation } from 'react-type-animation';
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 
-import HoloCard from '../Component/HoloCard';
-// import card from './pikachu.webp';
 
 import Selection from './Selection'
 
-// Use this for safari alpha videos --> https://alphavids.io
-import placeholder_animate_safari from '../assets/placeholder_art/wind_transparent_mockup.mp4'
-import placeholder_animate_firefox from '../assets/placeholder_art/wind_transparent_mockup.webm'
 
-import placeholder_profile from '../assets/apps/figma.png'
-import placeholder_card from '../assets/cards/card_placeholder.jpg'
-import art_card from '../assets/cards/art_card.jpg'
+import profile from '../assets/profile.jpeg'
 
-import hands_mp4 from '../assets/placeholder_art/hands.mp4'
-
-import { SlSocialLinkedin, SlSocialInstagram, SlSocialYoutube } from "react-icons/sl";
+import { SlSocialLinkedin } from "react-icons/sl";
 import { SiGithub } from "react-icons/si";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-// Opera 8.0+
-var isOpera = (!!window.opr && !!opr.addons) || !!window.opera || navigator.userAgent.indexOf(' OPR/') >= 0;
-// Firefox 1.0+
-var isFirefox = typeof InstallTrigger !== 'undefined';
-// Safari 3.0+ "[object HTMLElementConstructor]" 
-var isSafari = navigator.userAgent.indexOf("Safari") > -1;
-// Internet Explorer 6-11
-var isIE = /*@cc_on!@*/false || !!document.documentMode;
-// Edge 20+
-var isEdge = !isIE && !!window.StyleMedia;
-// Chrome 1 - 71
-var isChrome = !!window.chrome && (!!window.chrome.webstore || !!window.chrome.runtime);
-// Blink engine detection
-var isBlink = (isChrome || isOpera) && !!window.CSS;
 
 
 import Navbar from '../Component/Navbar_placeholder';
 
 function Homepage() {
-
-
-   const navigate = useNavigate();
-   const handleSeeWork = () => {
-      navigate("/selection");
-   };
-
-   const sectionRef = useRef(null);
-   const videoRef = useRef(null);
-
-   useGSAP(
-      (_, contextSafe) => {
-         const section = sectionRef.current;
-         const video = videoRef.current;
-
-         if (!section || !video) return;
-
-         let tween;
-
-         const setupAnimation = contextSafe(() => {
-         if (!Number.isFinite(video.duration) || video.duration <= 0) {
-            return;
-         }
-
-         // Remove an earlier instance if metadata fires again.
-         tween?.kill();
-
-         video.pause();
-         video.currentTime = 0;
-
-         tween = gsap.to(video, {
-            currentTime: video.duration,
-            ease: "none",
-            scrollTrigger: {
-               trigger: section,
-               start: "top top",
-               // end: "+=2500",
-               end: "+=148",
-               pin: true,
-               scrub: 0.5,
-               invalidateOnRefresh: true,
-            },
-         });
-
-         ScrollTrigger.refresh();
-         });
-
-         if (video.readyState >= 1) {
-         setupAnimation();
-         } else {
-         video.addEventListener("loadedmetadata", setupAnimation);
-         }
-
-         return () => {
-         video.removeEventListener("loadedmetadata", setupAnimation);
-         };
-      },
-      { scope: sectionRef }
-   );
-
-
    return (
-      <>
+      <div className="homepage">
          <Navbar/>
-         <div className="home-container">
+         <div className="home-container" id="top">
             <div className="header-title">
                <span className="personal">Darcy's</span>
                <span className="personal">Personal</span>
@@ -123,13 +33,13 @@ function Homepage() {
                   className='title'
                   sequence={[
                   // Same substring at the start will only be typed out once, initially
-                  'We produce food for Mice',
+                  'An Artist',
                   1000, // wait 1s before replacing "Mice" with "Hamsters"
-                  'We produce food for Hamsters',
+                  'A Programmer',
                   1000,
-                  'We produce food for Guinea Pigs',
+                  'An Artist and A Programmer',
                   1000,
-                  'We produce food for Chinchillas',
+                  'An Artist and A Programmer, Blending Two Worlds',
                   1000
                   ]}
                   wrapper="span"
@@ -140,125 +50,82 @@ function Homepage() {
             </div>
          </div>
 
-         <div className="about flex gap-15">
+         <section className="about mt-72 mb-86 flex gap-15" id="about">
             <div className="about_pic">
-               <img src={placeholder_profile} alt="" width={2000} height={2000} className=''/>
+               <img src={profile} alt="Portrait of Darcy Bartolome" width={1600} height={1600} className='rounded-4xl'/>
             </div>
             <div className="about_text flex-col pt-15 pb-15">
-               <h1 className='title'>About me</h1>
-               <span className='body'>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</span>
+               <h1 className='title mb-10'>About me</h1>
+               <span className='body'>Fifth year University of Calgary student with Computer Science in major and Society and Management in minor degree. Passionate on both art and computer science, she developing variety of skills and knowledge from both field of studies.</span>
             </div>
-         </div>
+         </section>
 
-         {/* Hand animation happens here */}
-         <div className="skills">
-            {/* Testing Scroll Animation */}
-            <section ref={sectionRef} className="scroll-video-section">
-               <video
-               ref={videoRef}
-               className="scroll-video"
-               src={hands_mp4}
-               muted
-               playsInline
-               preload="auto"
-               />
-            </section>
 
-            <div className="skills-card-container relative bottom-90">
-               <div className="skills-card">
-                  {/* Acrylic Painting,  Digital Illustration, Scuplting, Printing*/}
-                  {/* Computer Graphics, UI/UX, Front-End, Back-End, Robotics */}
-
-                  {/* https://reactbits.dev/components/holo-card?intensity=0.1&preset=rainbow */}
-                  <HoloCard 
-                     image={art_card} alt="Pikachu"
-                     card="pikachu"
-                     preset="gold"
-                     foilColor="#e2e6ec"
-                     intensity={0.1}
-                     scale={1}
-                     edgeSparkle={0.1}
-                     frame={4}
-                     glare={0.2}
-                     tiltMax={14}
-                     hoverScale={1.04}
-                     radius={14}
-                     width={320}
-                     idle
-                     shadow
-                  />
-                  <HoloCard 
-                     image={placeholder_card} alt="Pikachu"
-                     card="pikachu"
-                     preset="gold"
-                     foilColor="#e2e6ec"
-                     intensity={0.1}
-                     scale={1}
-                     edgeSparkle={0.8}
-                     frame={4}
-                     glare={0.5}
-                     tiltMax={14}
-                     hoverScale={1.04}
-                     radius={14}
-                     width={320}
-                     idle
-                     shadow
-                  />
-                  <HoloCard 
-                     image={placeholder_card} alt="Pikachu"
-                     card="pikachu"
-                     preset="gold"
-                     foilColor="#e2e6ec"
-                     intensity={0.1}
-                     scale={1}
-                     edgeSparkle={0.8}
-                     frame={4}
-                     glare={0.5}
-                     tiltMax={14}
-                     hoverScale={1.04}
-                     radius={14}
-                     width={320}
-                     idle
-                     shadow
-                  />
-               </div>
+         <section className="skills-section" id="skills" aria-labelledby="skills-heading">
+            <h2 id="skills-heading">Skills</h2>
+            <div className="skills-grid">
+               <article className="skills-card skills-card-art">
+                  <h3>Art &amp; Design</h3>
+                  <ul>
+                     <li>Traditional and Digital Illustration</li>
+                     <li>Acrylic painting</li>
+                     <li>Watercolor</li>
+                     <li>Mixed Media</li>
+                     <li>2D Animation</li>
+                     <li>3D Animation</li>
+                     <li>3D Modelling</li>
+                     <li>Visual storytelling</li>
+                  </ul>
+               </article>
+               <article className="skills-card skills-card-compsci">
+                  <h3>Computer Science</h3>
+                  <ul>
+                     <li>Computer Vision</li>
+                     <li>Computer Graphics</li>
+                     <li>Python</li>
+                     <li>C++</li>
+                     <li>JavaScript &amp; React</li>
+                     <li>GUI development</li>
+                     <li>Raspberry Pi &amp; SSH</li>
+                     <li>Robotics</li>
+                     <li>Socket Programming</li>
+                  </ul>
+               </article>
             </div>
-         </div>
+         </section>
+
 
          {/* See my works */}
-         <Link to="/selection" className='justify-center text-6xl border-amber-50 border rounded-4xl p-8 inline-flex items-center gap-2'> See My Works </Link> 
-         <div className='container-selection'> 
+         {/* <Link to="/selection" className='justify-center text-6xl border-amber-50 border rounded-4xl p-8 inline-flex items-center gap-2'> See My Works </Link>  */}
+         <div className='container-selection mt-72 mb-72' id="selected-works">
+            <span className="personal flex items-center justify-center pb-8">See My Works</span>
             <Selection/>
          </div>
 
          {/* Contacts */}
-         <div className="contacts w-auto h-auto m-50">
-            <span className='title'>Let's talk</span>
-            <p className="">Email: darcy.bartolome@ucalgary.ca</p>
-            <p className="">Phone Number: 555-555-555</p>
-            {/* Contacts to add: linked in, gmail, phone number?? */}
-            <div className="contact_pic flex flex-col gap-8">
-               <button className="flex gap-5" onClick={() => window.open("www.linkedin.com/in/darcy-nicole-bartolome", '_blank')}>
-                  <SlSocialLinkedin className='w-20 h-20'/>
-                  <span className='content-center'>Linked In</span>
-               </button>
-               <button className='flex gap-5'>
-                  <SlSocialInstagram className='w-20 h-20'/>
-                  <span className='content-center'>Instagram</span>
-               </button>
-               <button className='flex gap-5'>
-                  <SlSocialYoutube className='w-20 h-20'/>
-                  <span className='content-center'>Youtube</span>
-               </button>
-               <button className='flex gap-5'>
-                  <SiGithub className='w-20 h-20'/>
-                  <span className='content-center'>Github</span>
-               </button>
+         <section className="contacts" id="contact" aria-labelledby="contact-heading">
+            <div className="contact-copy">
+               <p className="contact-eyebrow">Interested?</p>
+               <h2 id="contact-heading">Let&apos;s talk</h2>
+               <p>I&apos;d love to hear from you about creative collaborations, software projects, or opportunities.</p>
+               <a className="contact-email" href="mailto:darcy.bartolome@ucalgary.ca">
+                  darcy.bartolome@ucalgary.ca
+               </a>
             </div>
-         </div>
+            <div className="contact-links" aria-label="Social profiles">
+               <a href="https://www.linkedin.com/in/darcy-nicole-bartolome" target="_blank" rel="noreferrer">
+                  <SlSocialLinkedin aria-hidden="true"/>
+                  <span>LinkedIn</span>
+               </a>
+               <a href="https://github.com/darcynicolebartolome" target="_blank" rel="noreferrer">
+                  <SiGithub aria-hidden="true"/>
+                  <span>GitHub</span>
+               </a>
+            </div>
+         </section>
 
          
-      </>
+      </div>
    )
 }
 

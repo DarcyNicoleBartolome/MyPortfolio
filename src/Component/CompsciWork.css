@@ -159,7 +159,7 @@
   border: 0;
 }
 
-.title {
+.title-info {
   margin: 0 0 12px;
   padding: 0;
   font-size: clamp(1.6rem, 2.5vw, 2.5rem);
@@ -235,5 +235,106 @@
 
   .terminal_group_program .terminal {
     min-height: 270px;
+  }
+}
+
+.compsci-detail-page {
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(128, 108, 121, 0.18), transparent 42%),
+    linear-gradient(145deg, #16131f 0%, #24202b 58%, #302632 100%);
+  color: #f5eaf0;
+}
+
+.compsci-detail-page .terminal,
+.compsci-detail-page .terminal-info,
+.compsci-detail-page .terminal-display {
+  background-color: #221e29;
+  border: 1px solid rgba(193, 160, 172, 0.42);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.compsci-detail-page .hotbar {
+  background-color: #4a3f4b;
+  color: #fff5fa;
+}
+
+.compsci-detail-page .split button {
+  border-color: #806c79;
+}
+
+.compsci-detail-page .split button:hover:not(:disabled) {
+  background: #4a3f4b;
+}
+
+.compsci-detail-page .text a {
+  color: #e8c1d2;
+}
+
+.compsci-software-row {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  min-height: 0;
+  margin: clamp(1rem, 3vw, 2.5rem);
+}
+
+.compsci-software-row .orbit_div {
+  flex: 1 1 0;
+  padding: 0;
+}
+
+.compsci-software-row .orbit {
+  width: min(100%, 360px);
+}
+
+.software-text {
+  flex: 0 0 clamp(220px, 30%, 310px);
+  min-width: 0;
+  align-self: center;
+  padding: 0.6rem 0;
+  border-top: 1px solid rgba(193, 160, 172, 0.55);
+  border-bottom: 1px solid rgba(193, 160, 172, 0.55);
+  color: #f5eaf0;
+}
+
+.software-list {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #e8dce4;
+  font-size: 0.9rem;
+}
+
+.software-empty {
+  align-self: center;
+  flex: 0 0 280px;
+  margin: 0;
+  color: #c1a0ac;
+}
+
+.compsci-not-found {
+  padding: 1.5rem;
+  color: #e8dce4;
+}
+
+.compsci-not-found {
+  margin: 0;
+}
+
+@media (max-width: 520px) {
+  .compsci-software-row {
+    flex-direction: column;
+    align-items: stretch;
+    margin: 1rem;
+  }
+
+  .software-empty {
+    flex-basis: auto;
+    width: 100%;
   }
 }

@@ -1,0 +1,3 @@
+Use of Generative AI (GenAI)
+- Microsoft Copilot was used to help find and fix errors found throughout the component, most of it occurred due to conflicting css names.
+   - Most notably is the selection component where I wanted a diagonal split selection between art and computer science.

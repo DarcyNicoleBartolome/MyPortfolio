@@ -94,18 +94,175 @@
    font-style: normal;
 }
 
-.skills-card{
-   /* margin: 400px 0; */
-   width:auto;
-   height: auto;
+.skills-section {
+   width: min(100% - 3rem, 1100px);
+   margin: clamp(4rem, 9vw, 8rem) auto;
+}
+
+.skills-section > h2 {
+   margin: 0 0 2rem;
+   color: #4a3f4b;
+   font-family: "Silver Garden", serif;
+   font-size: clamp(3rem, 7vw, 5rem);
+   font-weight: 400;
+   line-height: 1;
+   text-align: center;
+}
+
+.skills-grid {
+   display: grid;
+   grid-template-columns: repeat(2, minmax(0, 1fr));
+   gap: clamp(1rem, 3vw, 2rem);
+}
+
+.skills-card {
+   box-sizing: border-box;
+   padding: clamp(1.5rem, 4vw, 2.5rem);
+   border-radius: 1rem;
+}
+
+.skills-card h3 {
+   margin: 0 0 1.25rem;
+   font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.skills-card ul {
+   display: grid;
+   gap: 0.75rem;
+   margin: 0;
+   padding: 0;
+   list-style: none;
+}
+
+.skills-card li {
    display: flex;
-   justify-content: center;
-   align-content: center;
+   align-items: baseline;
+   gap: 0.75rem;
+   line-height: 1.5;
+}
 
-   /* position: relative;
-   bottom:500px; */
+.skills-card li::before {
+   content: "•";
+   flex: 0 0 auto;
+   font-size: 1.25em;
+}
 
-   gap: 20px;
+.skills-card-art {
+   background: #f0d9e4;
+   color: #392635;
+}
+
+.skills-card-art li::before {
+   color: #806c79;
+}
+
+.skills-card-compsci {
+   background: #24202b;
+   color: #f5eaf0;
+}
+
+.skills-card-compsci li::before {
+   color: #c1a0ac;
+}
+
+#about,
+#skills,
+#selected-works,
+#contact {
+   scroll-margin-top: 6rem;
+}
+
+#top {
+   scroll-margin-top: 0;
+}
+
+.contacts {
+   box-sizing: border-box;
+   width: min(100% - 3rem, 1100px);
+   margin: clamp(4rem, 9vw, 8rem) auto 3rem;
+   padding: clamp(2rem, 6vw, 4.5rem);
+   display: flex;
+   align-items: flex-end;
+   justify-content: space-between;
+   gap: 2rem;
+   border-radius: 1.25rem;
+   background: linear-gradient(135deg, #24202b, #392d3b);
+   color: #f5eaf0;
+}
+
+.contact-copy {
+   max-width: 42rem;
+}
+
+.contact-eyebrow {
+   margin: 0 0 0.75rem;
+   color: #d6b3c4;
+   font-size: 1rem;
+   letter-spacing: 0.08em;
+   text-transform: uppercase;
+}
+
+.contact-copy h2 {
+   margin: 0 0 1rem;
+   font-family: "Silver Garden", serif;
+   font-size: clamp(3rem, 7vw, 5rem);
+   font-weight: 400;
+   line-height: 1;
+}
+
+.contact-copy > p:not(.contact-eyebrow) {
+   max-width: 38rem;
+   margin: 0 0 1.5rem;
+   color: #e8dce4;
+   line-height: 1.7;
+}
+
+.contact-email {
+   color: #f0d9e4;
+   font-size: clamp(1rem, 2vw, 1.2rem);
+   text-underline-offset: 0.25em;
+}
+
+.contact-links {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 0.75rem;
+}
+
+.contact-links a {
+   display: inline-flex;
+   align-items: center;
+   gap: 0.6rem;
+   padding: 0.75rem 1rem;
+   border: 1px solid rgba(240, 217, 228, 0.45);
+   border-radius: 999px;
+   color: #fff7fb;
+   text-decoration: none;
+   transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.contact-links a:hover,
+.contact-links a:focus-visible {
+   border-color: #f0d9e4;
+   background: rgba(240, 217, 228, 0.12);
+}
+
+.contact-links a:focus-visible,
+.contact-email:focus-visible {
+   outline: 2px solid #f0d9e4;
+   outline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+   .skills-grid {
+      grid-template-columns: 1fr;
+   }
+
+   .contacts {
+      align-items: flex-start;
+      flex-direction: column;
+      width: min(100% - 2rem, 1100px);
+   }
 }
 
 
@@ -126,7 +283,3 @@
   object-fit: contain;
   bottom:90px;
 }
-
-
-
-

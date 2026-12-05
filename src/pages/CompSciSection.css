@@ -1,28 +1,123 @@
-.compsci-container{
-   margin: 2em;
-   width: auto;
-   height: 15em;
+.compsci-page {
+   box-sizing: border-box;
+   min-height: 100dvh;
+   padding: clamp(1.5rem, 5vw, 4rem);
+   overflow: auto;
+   background:
+      radial-gradient(ellipse at 85% 0%, rgba(128, 108, 121, 0.18), transparent 42%),
+      linear-gradient(145deg, #16131f 0%, #24202b 58%, #302632 100%);
+   color: #f5eaf0;
+}
+
+.compsci-container {
+   box-sizing: border-box;
+   width: min(100%, 1100px);
+   min-height: 15em;
+   margin: 1.25rem auto;
    display: flex;
-   border: 2px solid rgb(74, 49, 89);
-   border-radius: 8px;
-
+   overflow: hidden;
+   border: 1px solid rgba(193, 160, 172, 0.4);
+   border-radius: 14px;
+   background: linear-gradient(120deg, #29232f 0%, #342b37 100%);
+   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
+   color: #f5eaf0;
 }
 
-
-
-.compsci-peek{
-   
+.compsci-peek {
    display: flex;
+   align-items: center;
+   gap: 1.25rem;
+   width: 100%;
 }
 
-.compsci-peek img{
-   padding: 10px;
-   width: auto;
-   height: 100%;
+.compsci-peek img {
+   box-sizing: border-box;
+   width: min(38%, 320px);
+   min-height: 15em;
+   padding: 0.75rem;
+   border-radius: 12px;
+   object-fit: cover;
 }
 
-.info_peek{
+.info_peek {
    display: flex;
    flex-direction: column;
-   margin: 10px;
+   gap: 0.45rem;
+   margin: 1rem;
+   color: #f5eaf0;
+}
+
+.info_peek span:first-child {
+   color: #c1a0ac;
+   font-size: 0.9rem;
+   letter-spacing: 0.08em;
+   text-transform: uppercase;
+}
+
+.info_peek h2,
+.info_peek p {
+   margin: 0;
+}
+
+.info_peek h2 {
+   color: #f5eaf0;
+}
+
+.info_peek time {
+   color: #d6c3cf;
+   font-size: 0.9rem;
+}
+
+.info_peek p {
+   max-width: 62ch;
+   color: #e8dce4;
+   line-height: 1.6;
+}
+
+.compsci-card {
+   transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.compsci-card-link {
+   display: block;
+   width: min(100%, 1100px);
+   margin-inline: auto;
+   text-decoration: none;
+}
+
+.compsci-card-link .compsci-container {
+   width: 100%;
+   margin-inline: 0;
+}
+
+.compsci-card-link:hover .compsci-card {
+   transform: translateY(-3px);
+   border-color: #c1a0ac;
+   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.34);
+}
+
+@media (max-width: 600px) {
+   .compsci-page {
+      padding: 1rem;
+   }
+
+   .compsci-container,
+   .compsci-peek img {
+      min-height: 12rem;
+   }
+
+   .compsci-peek {
+      align-items: stretch;
+      gap: 0.5rem;
+   }
+
+   .compsci-peek img {
+      width: 42%;
+   }
+
+   .info_peek {
+      justify-content: center;
+      margin: 0.75rem 0.5rem;
+      font-size: 0.9rem;
+   }
 }

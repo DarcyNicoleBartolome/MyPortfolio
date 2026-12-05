@@ -9,21 +9,26 @@
 }
 
 .gallery .pictures{
-   -webkit-transition: all 350ms ease;
-   transition: all 250ms ease;
    cursor: pointer;
    margin-bottom: 12px;
+   break-inside: avoid;
 }
 
 .gallery .pictures img{
-   border-style: solid;
-   border-width: 0.5px;
-   border-color:rgba(255, 255, 255, 0.4);
-   border-radius: 5px;
+   display: block;
+   border: 2px solid rgba(255, 255, 255, 0.75);
+   border-radius: 10px;
+   box-shadow: 0 4px 14px rgba(48, 24, 40, 0.14);
+   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .gallery .pictures:hover{
-   filter: opacity(.8);
+   filter: none;
+}
+
+.gallery .pictures:hover img{
+   border-color: #b96c91;
+   box-shadow: 0 7px 20px rgba(91, 42, 67, 0.22);
 }
 
 @media (max-width: 991px){
@@ -48,18 +53,15 @@
 /* model */
 .model{
    width: 100%;
-   height: 100vh;
-   position:fixed;
-   top:0;
-   left:0;
+   height: 100dvh;
+   position: fixed;
+   inset: 0;
    display: flex;
    justify-content: center;
-   /* align-items: center; */
-   background-color: rgba(0,0,0,0.6);
-   /* transition: opacity .4s ease, visibility .4s ease, transform 0.5s ease-in-out; */
+   align-items: center;
+   background-color: rgba(29, 21, 31, 0.88);
    visibility: hidden;
    opacity: 0;
-   transform: scale(0);
    overflow: hidden;
    z-index: 999;
 }
@@ -67,36 +69,49 @@
 .model.open{
    visibility: visible;
    opacity: 1;
-   transform: scale(1);
    box-sizing: border-box;
-   gap: clamp(6rem, 8vw, 8rem);
+   gap: clamp(1.5rem, 5vw, 4rem);
    padding: clamp(1rem, 4vw, 3rem);
 }
 
 .model img{
-   flex: 0 1 62%;
-   width: 62%;
+   flex: 0 1 58%;
+   width: 58%;
    min-width: 0;
-   max-width: 70%;
-   height: 100%;
-   max-height: calc(100svh - 4rem);
+   max-width: 68%;
+   height: auto;
+   max-height: calc(100dvh - 4rem);
    object-fit: contain;
    display: block;
    box-sizing: border-box;
-   padding: 0;
+   padding: 0.5rem;
    margin: 0;
+   border: 1px solid rgba(255, 255, 255, 0.38);
+   border-radius: 14px;
+   background: rgba(255, 255, 255, 0.08);
+   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.32);
 }
 
-.model.open svg{
-   position:fixed;
-   top: 25px;
-   right: 25px;
-   width: 5rem;
-   height: 5rem;
-   padding: 5px;
-   /* background-color: rgba(0,0,0,0.4); */
-   color: white;
+.gallery-close{
+   position: fixed;
+   top: 1.25rem;
+   right: 1.25rem;
+   display: grid;
+   place-items: center;
+   width: 2.75rem;
+   height: 2.75rem;
+   padding: 0;
+   border: 1px solid rgba(255, 255, 255, 0.42);
+   border-radius: 50%;
+   background: rgba(255, 255, 255, 0.12);
+   color: #fff7fb;
    cursor: pointer;
+   transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.gallery-close:hover{
+   border-color: #e7b6ce;
+   background: rgba(185, 108, 145, 0.45);
 }
 
 .description-art{
@@ -105,14 +120,62 @@
    flex: 0 1 32%;
    flex-direction: column;
    width: 32%;
-   min-width: 850px;
-   max-width: 1200px;
-   max-height: calc(100svh - 4rem);
-   /* justify-content: space-evenly; */
-   justify-content:flex-start;
-   /* align-items: center; */
-   background-color: bisque;
+   min-width: 0;
+   max-width: 42rem;
+   max-height: calc(100dvh - 4rem);
+   justify-content: flex-start;
+   overflow-y: auto;
+   padding: clamp(1.5rem, 4vw, 3.5rem);
+   border: 1px solid #e8c9d7;
+   border-radius: 16px;
+   background: linear-gradient(145deg, #fff9fc 0%, #f5e8ef 100%);
+   color: #392635;
+   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.24);
+}
 
-   padding: 60px;
-   
+.description-art .title-art{
+   margin: 0 0 0.75rem;
+   color: #743d5b;
+   font-size: clamp(1.5rem, 3vw, 2.25rem);
+   line-height: 1.2;
+}
+
+.description-art .date-art{
+   align-self: flex-start;
+   margin: 0 0 1.25rem;
+   padding: 0.25rem 0.75rem;
+   border: 1px solid #dcb4c7;
+   border-radius: 999px;
+   background: #fff;
+   color: #743d5b;
+   font-size: 0.9rem;
+}
+
+.description-art .body-art{
+   margin: 0;
+   color: #493b46;
+   line-height: 1.7;
+}
+
+@media (max-width: 700px){
+   .model.open{
+      flex-direction: column;
+      gap: 1rem;
+      overflow-y: auto;
+   }
+
+   .model img{
+      flex: 0 1 auto;
+      width: 100%;
+      max-width: 100%;
+      max-height: 55dvh;
+   }
+
+   .description-art{
+      flex: 0 1 auto;
+      width: 100%;
+      max-width: none;
+      max-height: 35dvh;
+      padding: 1.5rem;
+   }
 }

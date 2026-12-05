@@ -186,15 +186,20 @@ export default function OrbitImages({
   const containerWidth = responsive ? '100%' : (typeof width === 'number' ? width : '100%');
   const containerHeight = responsive ? 'auto' : (typeof height === 'number' ? height : (typeof width === 'number' ? width : 'auto'));
 
-  const items = images.map((src, index) => (
-    <img
-      key={src}
-      src={src}
-      alt={`${altPrefix} ${index + 1}`}
-      draggable={false}
-      className="orbit-image"
-    />
-  ));
+  const items = images.map((image, index) => {
+    const src = typeof image === 'string' ? image : image.image;
+    const alt = typeof image === 'string' ? `${altPrefix} ${index + 1}` : image.name;
+
+    return (
+      <img
+        key={src}
+        src={src}
+        alt={alt}
+        draggable={false}
+        className="orbit-image"
+      />
+    );
+  });
 
   return (
     <div

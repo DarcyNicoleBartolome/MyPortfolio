@@ -1,62 +1,61 @@
-import {useState, React} from 'react';
-import './Gallery.css'
+import { useState } from 'react';
+import './Gallery.css';
 import CloseIcon from '@mui/icons-material/Close';
 
-
-
-function Gallery({artImages}) {
-
-   const imagesData = Object.entries(artImages).map(([path, src]) => {
-      const filename = path.split('/').pop().replace(/\.[^.]+$/, '');
-      const img = new Image();
-      img.src = src;
+function Gallery({ artImages = {}, imageDetails = {} }) {
+   const imagesData = Object.entries(artImages).map(([path, imgSrc]) => {
+      const filename = path.split('/').pop();
+      const name = filename.replace(/\.[^.]+$/, '');
+      const details = imageDetails[path] ?? imageDetails[filename] ?? imageDetails[name] ?? {};
 
       return {
          id: path,
-         alt: filename,
-         caption: filename,
-         imgSrc: img.src
-
+         alt: details.title || name,
+         title: details.title || name,
+         date: details.date,
+         description: details.description,
+         imgSrc,
       };
    });
 
-   const [model, setModel] = useState(false);
-   const [tempimgSrc, setTempImgSrc] = useState(' ');
-   const getImg = (imgSrc) => {
-      setTempImgSrc(imgSrc);
-      setModel(true)
-   }
+   const [selectedImage, setSelectedImage] = useState(null);
 
-   return(
+   return (
       <>
-         <div className={model ? "model open" : "model"}>
-            <div className="description-art">
-               <h1 className='title-art'> Project-1 </h1>
-               <h1 className='date-art'> September </h1>
-               <h className='body-art'> Developed a website focused on button components that represent the team dynamics </h>
-               <h className='body-art'> My Contribution: Hand-drew fire and wind animations and illustrated the campfire background </h>
-               <h className='body-art'> Live Demo: https://justice-olson.github.io/CPSC-581---Project-1/ </h>
-            </div>
-            <img src={tempimgSrc}/>
-            <CloseIcon onClick={() => setModel(false)}/>
+         <div
+            className={selectedImage ? 'model open' : 'model'}
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedImage?.title || 'Image details'}
+         >
+            {selectedImage && (
+               <>
+                  <div className="description-art">
+                     <h2 className="title-art">{selectedImage.title}</h2>
+                     {selectedImage.date && <p className="date-art">{selectedImage.date}</p>}
+                     {selectedImage.description && <p className="body-art">{selectedImage.description}</p>}
+                  </div>
+                  <img src={selectedImage.imgSrc} alt={selectedImage.alt} />
+                  <button
+                     className="gallery-close"
+                     type="button"
+                     aria-label="Close image details"
+                     onClick={() => setSelectedImage(null)}
+                  >
+                     <CloseIcon />
+                  </button>
+               </>
+            )}
          </div>
          <div className="gallery">
-            {
-            imagesData.map((item,index)=>
-               {
-                  return(
-                     <div className="pictures" key={index} onClick={()=>getImg(item.imgSrc)}>
-                        <img className='w-full' 
-                        src={item.imgSrc}/>
-                     </div>
-                  )
-               })
-
-            }
+            {imagesData.map((item) => (
+               <div className="pictures" key={item.id} onClick={() => setSelectedImage(item)}>
+                  <img className="w-full" src={item.imgSrc} alt={item.alt} />
+               </div>
+            ))}
          </div>
       </>
-
-   )
+   );
 }
 
 export default Gallery;

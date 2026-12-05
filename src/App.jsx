@@ -16,8 +16,8 @@ function App() {
         <Route path="/home" element={<Homepage />} />
         <Route path="/art" element={<ArtSection />} />
         <Route path="/compsci" element={<CompSciSection />} />
-        {/* This part is temporary */}
-        <Route path="/compsci_part" element={<CompsciWork />} /> 
+        <Route path="/compsci_part/:projectId" element={<CompsciWork />} />
+        <Route path="/compsci_part" element={<CompsciWork />} />
         <Route path="/selection" element={<Selection />} />
         <Route path="*" element={<Selection />} />
       </Routes>
